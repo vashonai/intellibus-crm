@@ -1,0 +1,4 @@
+{
+  "extends": "@intellibus/typescript-config/react.json",
+  "include": ["src"]
+}
