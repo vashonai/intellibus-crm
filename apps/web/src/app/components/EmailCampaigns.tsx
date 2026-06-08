@@ -3,7 +3,6 @@ import {
   Plus,
   Search,
   Send,
-  Eye,
   MousePointer,
   MailOpen,
   MoreHorizontal,
@@ -12,8 +11,8 @@ import {
   FileText,
   Clock,
   CheckCircle2,
-  AlertCircle,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 const CAMPAIGNS = [
   { id: 1, name: "June Newsletter", subject: "What's new at NexusCRM this June", segment: "All Contacts", sent: 4128, opened: 1946, clicked: 412, bounced: 38, openRate: "47.2%", clickRate: "10.0%", status: "sent", date: "Jun 5, 2026" },
@@ -32,7 +31,7 @@ const TEMPLATES = [
   { id: 5, name: "Blank", desc: "Start from scratch" },
 ];
 
-const statusConfig: Record<string, { label: string; icon: any; className: string }> = {
+const statusConfig: Record<string, { label: string; icon: LucideIcon; className: string }> = {
   sent: { label: "Sent", icon: CheckCircle2, className: "bg-secondary text-primary" },
   draft: { label: "Draft", icon: FileText, className: "bg-muted text-muted-foreground" },
   scheduled: { label: "Scheduled", icon: Clock, className: "bg-amber-50 text-amber-600" },

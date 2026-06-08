@@ -9,8 +9,6 @@ import { Analytics } from "./components/Analytics";
 import { Chatbot } from "./components/Chatbot";
 import { Settings } from "./components/Settings";
 
-{/* MARKER-MAKE-KIT-INVOKED */}
-
 const PAGE_TITLES: Record<string, string> = {
   dashboard: "Dashboard",
   contacts: "Contacts",

@@ -94,20 +94,20 @@ export function Settings() {
               <div className="bg-card rounded-xl border border-border p-6 space-y-5">
                 <h2 className="text-foreground">Notification Preferences</h2>
                 <div className="space-y-4">
-                  {[
+                  {([
                     { key: "newContact", label: "New contact added", desc: "When a contact is created or imported" },
                     { key: "campaignSent", label: "Campaign sent", desc: "When an email or SMS campaign is dispatched" },
                     { key: "campaignReport", label: "Campaign report ready", desc: "24h performance summary after campaign" },
                     { key: "smsReply", label: "SMS reply received", desc: "When a contact replies to an SMS" },
                     { key: "duplicateDetected", label: "Duplicate contact detected", desc: "When the system finds a potential duplicate" },
                     { key: "weeklyReport", label: "Weekly CRM digest", desc: "Summary of activity every Monday" },
-                  ].map(({ key, label, desc }) => (
+                  ] as { key: keyof typeof notifs; label: string; desc: string }[]).map(({ key, label, desc }) => (
                     <div key={key} className="flex items-center justify-between">
                       <div>
                         <p className="text-sm font-medium text-foreground">{label}</p>
                         <p className="text-xs text-muted-foreground mt-0.5">{desc}</p>
                       </div>
-                      <Toggle checked={(notifs as any)[key]} onChange={() => setNotifs((n) => ({ ...n, [key]: !(n as any)[key] }))} />
+                      <Toggle checked={notifs[key]} onChange={() => setNotifs((n) => ({ ...n, [key]: !n[key] }))} />
                     </div>
                   ))}
                 </div>

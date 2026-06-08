@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Plus, Users, Zap, MoreHorizontal, Mail, X, ChevronDown } from "lucide-react";
+import { Plus, Users, Zap, MoreHorizontal, Mail, X } from "lucide-react";
 
 const SEGMENTS = [
   { id: 1, name: "UWI Students", type: "dynamic", contacts: 1840, description: "All contacts from University of the West Indies", filters: [{ field: "Institution", op: "is", value: "UWI" }], lastUpdated: "Jun 7, 2026" },
@@ -13,15 +13,28 @@ const SEGMENTS = [
 const FIELDS = ["Name", "Email", "Institution", "Location", "Program", "Tags", "Status"];
 const OPS = ["is", "is not", "contains", "starts with"];
 
-function CreateSegmentModal({ onClose, onSave }: { onClose: () => void; onSave: (s: any) => void }) {
+interface SegmentFilter {
+  field: string;
+  op: string;
+  value: string;
+}
+
+interface NewSegment {
+  name: string;
+  desc: string;
+  segType: string;
+  filters: SegmentFilter[];
+}
+
+function CreateSegmentModal({ onClose, onSave }: { onClose: () => void; onSave: (s: NewSegment) => void }) {
   const [name, setName] = useState("");
   const [desc, setDesc] = useState("");
   const [segType, setSegType] = useState("dynamic");
-  const [filters, setFilters] = useState([{ field: "Institution", op: "is", value: "" }]);
+  const [filters, setFilters] = useState<SegmentFilter[]>([{ field: "Institution", op: "is", value: "" }]);
 
   const addFilter = () => setFilters((f) => [...f, { field: "Institution", op: "is", value: "" }]);
   const removeFilter = (i: number) => setFilters((f) => f.filter((_, idx) => idx !== i));
-  const updateFilter = (i: number, k: string, v: string) =>
+  const updateFilter = (i: number, k: keyof SegmentFilter, v: string) =>
     setFilters((f) => f.map((filter, idx) => idx === i ? { ...filter, [k]: v } : filter));
 
   return (

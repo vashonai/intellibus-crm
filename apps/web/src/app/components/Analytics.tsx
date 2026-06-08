@@ -1,6 +1,6 @@
 import {
-  AreaChart, Area, BarChart, Bar, LineChart, Line,
-  XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend,
+  AreaChart, Area, BarChart, Bar,
+  XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell,
 } from "recharts";
 
 const contactGrowth = [
@@ -139,7 +139,7 @@ export function Analytics() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
                 <XAxis dataKey="campaign" tick={{ fontSize: 12, fill: "#6b7280" }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fontSize: 12, fill: "#6b7280" }} axisLine={false} tickLine={false} unit="%" />
-                <Tooltip contentStyle={{ borderRadius: 8, border: "1px solid #e5e7eb", fontSize: 13 }} formatter={(v: any) => `${v}%`} />
+                <Tooltip contentStyle={{ borderRadius: 8, border: "1px solid #e5e7eb", fontSize: 13 }} formatter={(v: number | string) => `${v}%`} />
                 <Bar dataKey="openRate" name="Open Rate" fill="#09825d" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="clickRate" name="Click Rate" fill="#34d399" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="bounceRate" name="Bounce Rate" fill="#ef4444" radius={[4, 4, 0, 0]} />

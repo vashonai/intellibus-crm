@@ -8,6 +8,7 @@ import {
   UserPlus,
   Send,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import {
   AreaChart,
   Area,
@@ -54,13 +55,32 @@ const recentContacts = [
   { name: "Devon Clarke", email: "dclarke@tech.tt", institution: "Tech Hub", date: "Jun 5, 2026", status: "active" },
 ];
 
-const recentCampaigns = [
+interface Campaign {
+  name: string;
+  type: string;
+  sent: number;
+  opened?: string;
+  delivered?: string;
+  date: string;
+  status: string;
+}
+
+const recentCampaigns: Campaign[] = [
   { name: "June Newsletter", type: "Email", sent: 2841, opened: "47.2%", date: "Jun 5, 2026", status: "sent" },
   { name: "Hackathon Invite", type: "Email", sent: 1200, opened: "61.8%", date: "Jun 3, 2026", status: "sent" },
   { name: "Event Reminder", type: "SMS", sent: 540, delivered: "98.1%", date: "Jun 1, 2026", status: "sent" },
 ];
 
-function StatCard({ label, value, change, positive, icon: Icon, color }: any) {
+interface StatCardProps {
+  label: string;
+  value: string;
+  change: string;
+  positive: boolean;
+  icon: LucideIcon;
+  color: string;
+}
+
+function StatCard({ label, value, change, positive, icon: Icon, color }: StatCardProps) {
   return (
     <div className="bg-card rounded-xl border border-border p-5">
       <div className="flex items-start justify-between">
@@ -259,7 +279,7 @@ export function Dashboard({ onNavigate }: { onNavigate: (p: string) => void }) {
                   <div className="mt-1.5 flex gap-4">
                     <span className="text-xs text-muted-foreground">Sent: <strong className="text-foreground">{c.sent.toLocaleString()}</strong></span>
                     {c.opened && <span className="text-xs text-muted-foreground">Open rate: <strong className="text-primary">{c.opened}</strong></span>}
-                    {(c as any).delivered && <span className="text-xs text-muted-foreground">Delivered: <strong className="text-primary">{(c as any).delivered}</strong></span>}
+                    {c.delivered && <span className="text-xs text-muted-foreground">Delivered: <strong className="text-primary">{c.delivered}</strong></span>}
                   </div>
                 </div>
               ))}

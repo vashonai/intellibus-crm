@@ -9,7 +9,6 @@ import {
   Mail,
   MessageSquare,
   Trash2,
-  Edit2,
   X,
   Check,
 } from "lucide-react";
@@ -36,14 +35,23 @@ const TAG_COLORS: Record<string, string> = {
   Government: "bg-red-50 text-red-600",
 };
 
+interface ContactForm {
+  name: string;
+  email: string;
+  phone: string;
+  institution: string;
+  program: string;
+  location: string;
+}
+
 interface AddContactModalProps {
   onClose: () => void;
-  onSave: (c: any) => void;
+  onSave: (c: ContactForm) => void;
 }
 
 function AddContactModal({ onClose, onSave }: AddContactModalProps) {
-  const [form, setForm] = useState({ name: "", email: "", phone: "", institution: "", program: "", location: "" });
-  const set = (k: string) => (e: any) => setForm((f) => ({ ...f, [k]: e.target.value }));
+  const [form, setForm] = useState<ContactForm>({ name: "", email: "", phone: "", institution: "", program: "", location: "" });
+  const set = (k: keyof ContactForm) => (e: React.ChangeEvent<HTMLInputElement>) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
   return (
     <div className="fixed inset-0 bg-black/30 flex items-center justify-center z-50 p-4">
@@ -56,17 +64,17 @@ function AddContactModal({ onClose, onSave }: AddContactModalProps) {
         </div>
         <div className="px-6 py-5 grid grid-cols-2 gap-4">
           {[
-            { label: "Full Name", key: "name", placeholder: "e.g. Jordan Williams" },
-            { label: "Email Address", key: "email", placeholder: "e.g. j.williams@uwi.edu" },
-            { label: "Phone Number", key: "phone", placeholder: "+1 868-555-0000" },
-            { label: "Institution", key: "institution", placeholder: "e.g. UWI, UTT" },
-            { label: "Program / Department", key: "program", placeholder: "e.g. Computer Science" },
-            { label: "Location", key: "location", placeholder: "e.g. Port of Spain" },
+            { label: "Full Name", key: "name" as keyof ContactForm, placeholder: "e.g. Jordan Williams" },
+            { label: "Email Address", key: "email" as keyof ContactForm, placeholder: "e.g. j.williams@uwi.edu" },
+            { label: "Phone Number", key: "phone" as keyof ContactForm, placeholder: "+1 868-555-0000" },
+            { label: "Institution", key: "institution" as keyof ContactForm, placeholder: "e.g. UWI, UTT" },
+            { label: "Program / Department", key: "program" as keyof ContactForm, placeholder: "e.g. Computer Science" },
+            { label: "Location", key: "location" as keyof ContactForm, placeholder: "e.g. Port of Spain" },
           ].map(({ label, key, placeholder }) => (
             <div key={key} className="col-span-2 sm:col-span-1">
               <label className="block text-sm font-medium text-foreground mb-1">{label}</label>
               <input
-                value={(form as any)[key]}
+                value={form[key]}
                 onChange={set(key)}
                 placeholder={placeholder}
                 className="w-full px-3 py-2 text-sm rounded-lg border border-border bg-input-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/30 focus:border-primary transition-colors"

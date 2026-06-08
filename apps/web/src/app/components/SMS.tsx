@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Plus, Search, Send, MessageSquare, CheckCircle2, XCircle, Clock, MoreHorizontal, X } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 const MESSAGES = [
   { id: 1, to: "Hackathon 2026", message: "Reminder: Tech Hackathon starts tomorrow at 9AM. See you there! – NexusCRM", sent: 312, delivered: 306, failed: 6, deliveryRate: "98.1%", status: "delivered", date: "Jun 4, 2026 8:00 AM" },
@@ -16,7 +17,7 @@ const CONVERSATIONS = [
   { name: "Devon Clarke", phone: "+1 868-555-0105", lastMsg: "Is there a zoom link available?", time: "2d ago", unread: 1 },
 ];
 
-const statusConfig: Record<string, { label: string; icon: any; className: string }> = {
+const statusConfig: Record<string, { label: string; icon: LucideIcon; className: string }> = {
   delivered: { label: "Delivered", icon: CheckCircle2, className: "bg-secondary text-primary" },
   scheduled: { label: "Scheduled", icon: Clock, className: "bg-amber-50 text-amber-600" },
   draft: { label: "Draft", icon: MessageSquare, className: "bg-muted text-muted-foreground" },
